@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hack de Code | Joost van den Heuvel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="terminal">
+    <div class="terminal-container">
+        <h1>Terminal Hack Game</h1>
+        <pre id="output">Type een commando: hint, crack [code], lives, help</pre>
+        <input type="text" id="input" placeholder="Voer commando in..." autofocus autocomplete="off" />
+    </div>
+
+    <script src="{{ url_for('static', filename='js/minigame.js') }}"></script>
+</body>
+</html>

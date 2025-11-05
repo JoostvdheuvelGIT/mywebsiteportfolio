@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog | Joost van den Heuvel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<footer class="social-footer">
+  <div class="container">
+    <a href="https://linkedin.com/in/joost-van-den-heuvel-316379262" target="_blank">
+      <img src="{{ url_for('static', filename='icons/linkedin.svg') }}" alt="LinkedIn" />
+    </a>
+    <a href="https://github.com/JoostvdheuvelGIT" target="_blank">
+      <img src="{{ url_for('static', filename='icons/github.svg') }}" alt="GitHub" />
+    </a>
+    <a href="https://app.hackthebox.com/profile/2336119" target="_blank">
+      <img src="{{ url_for('static', filename='icons/hackthebox.svg') }}" alt="Hack The Box" />
+    </a>
+  </div>
+</footer>
+
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a> |
+            <a href="/cv">CV</a> |
+            <a href="/projecten">Projecten</a> |
+            <a href="/blog">Blog</a>
+        </nav>
+
+        <h1>Mijn Blog</h1>
+        <p>In dit blog deel ik updates over mijn progressie in leerprocessen en projecten als (toekomstig) ethisch hacker.</p>
+    </header>
+
+    <main>
+        {% for slug, post in posts.items() %}
+        <article>
+            <h2><a href="/blog/{{ slug }}">{{ post.title }}</a></h2>
+            <p><em>{{ post.date }}</em></p>
+            <p>{{ post.content[:150] }}...</p>
+        </article>
+        {% endfor %}
+    </main>
+
+    <footer>
+        <p>© 2025 Joost van den Heuvel</p>
+    </footer>
+</body>
+</html>
